@@ -1,0 +1,167 @@
+html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gonza Lifrieri — Cineasta</title>
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141416;
+      --text: #f2f2f2;
+      --muted: #9a9aa2;
+      --accent: #e5e5e5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+    header, section, footer {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      padding: 60px 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid #222;
+    }
+    h1 { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.02em; }
+    .role { color: var(--muted); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+    section { padding: 50px 0; border-bottom: 1px solid #1d1d20; }
+    h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%; /* Proporción 16:9 */
+      height: 0;
+      overflow: hidden;
+      background: #000;
+      border-radius: 4px;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    .project-card {
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 6px;
+    }
+    .project-title { font-size: 1.15rem; margin: 14px 0 4px; font-weight: 600; }
+    .project-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    .project-desc { font-size: 0.92rem; color: #ccc; }
+    .bio-text { max-width: 650px; font-size: 1.05rem; color: #ddd; }
+    .contact-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .contact-links a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid #555;
+      padding-bottom: 2px;
+    }
+    .contact-links a:hover { border-color: var(--text); }
+    footer {
+      padding: 30px 0 50px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Gonza Lifrieri</h1>
+      <p class="role">Dirección &middot; Realización Audiovisual</p>
+    </div>
+    <nav>
+      <a href="#reel">Reel</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#bio">Bio</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section id="reel">
+    <h2>Demo Reel</h2>
+    <div class="video-wrapper">
+      <!-- Reemplaza el src con el enlace embed de tu video en Vimeo o YouTube -->
+      <iframe src="https://youtube.com" title="Demo Reel" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <h2>Proyectos Seleccionados</h2>
+    <div class="projects-grid">
+      
+      <article class="project-card">
+        <div class="video-wrapper">
+          <iframe src="https://youtube.com" title="Proyecto 1" allowfullscreen></iframe>
+        </div>
+        <h3 class="project-title">Título del Cortometraje 1</h3>
+        <p class="project-meta">Dirección y Guion &middot; 2026 &middot; Ficción (8 min)</p>
+        <p class="project-desc">Breve sinopsis de dos líneas sobre de qué trata la historia y el tono visual del proyecto.</p>
+      </article>
+
+      <article class="project-card">
+        <div class="video-wrapper">
+          <iframe src="https://youtube.com" title="Proyecto 2" allowfullscreen></iframe>
+        </div>
+        <h3 class="project-title">Título del Videoclip / Proyecto 2</h3>
+        <p class="project-meta">Dirección de Fotografía &middot; 2026 &middot; Videoclip (3 min)</p>
+        <p class="project-desc">Descripción breve de la propuesta estética, cámara utilizada o concepto narrativo.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="bio">
+    <h2>Sobre mí</h2>
+    <p class="bio-text">
+      Soy realizador audiovisual enfocado en narrativa de ficción y videoclips. Me interesa explorar atmósferas íntimas y el uso expresivo de la luz y el montaje para contar historias con identidad propia.
+    </p>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <div class="contact-links">
+      <a href="mailto:tuemail@ejemplo.com">tuemail@ejemplo.com</a>
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      <a href="https://vimeo.com" target="_blank">Vimeo</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Gonza Lifrieri. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
