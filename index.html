@@ -1,167 +1,378 @@
-html
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gonza Lifrieri — Cineasta</title>
+  <title>GONZA LIFRIERI — Filmmaker & Director</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0b0c;
-      --surface: #141416;
-      --text: #f2f2f2;
-      --muted: #9a9aa2;
-      --accent: #e5e5e5;
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #767676;
+      --border: #eaeaea;
+      --sidebar-width: 260px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      padding: 0 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    header, section, footer {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    header {
-      padding: 60px 0 40px;
+
+    /* Barra lateral fija estilo Emilie Bardalou */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      padding: 48px 32px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 16px;
-      border-bottom: 1px solid #222;
+      background: var(--bg);
+      z-index: 10;
     }
-    h1 { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.02em; }
-    .role { color: var(--muted); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.1em; }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--text); }
-    section { padding: 50px 0; border-bottom: 1px solid #1d1d20; }
-    h2 {
-      font-size: 1.1rem;
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-bottom: 24px;
+      line-height: 1.3;
+      margin-bottom: 10px;
     }
+
+    .brand p {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .nav-menu {
+      list-style: none;
+      margin: 40px 0;
+    }
+
+    .nav-menu li {
+      margin-bottom: 10px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      opacity: 0.45;
+    }
+
+    .sidebar-footer {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .sidebar-footer a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 400;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .sidebar-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .copyright {
+      font-size: 0.68rem;
+      line-height: 1.5;
+      color: #999;
+    }
+
+    /* Contenido principal */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 48px 40px 80px 10px;
+    }
+
+    .section-block {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section-block.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Grilla Masonry (Mosaico de fotogramas/stills) */
+    .masonry-grid {
+      column-count: 3;
+      column-gap: 14px;
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 14px;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      background: #f5f5f5;
+    }
+
+    .masonry-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+
+    .masonry-item:hover img {
+      transform: scale(1.015);
+      opacity: 0.92;
+    }
+
+    .item-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 14px 12px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.65));
+      color: #fff;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .masonry-item:hover .item-caption {
+      opacity: 1;
+    }
+
+    /* Sección Videos / Reel */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 32px;
+    }
+
+    .video-card h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    .video-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
     .video-wrapper {
       position: relative;
-      padding-bottom: 56.25%; /* Proporción 16:9 */
+      padding-bottom: 56.25%;
       height: 0;
-      overflow: hidden;
       background: #000;
-      border-radius: 4px;
     }
+
     .video-wrapper iframe {
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
       border: 0;
     }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 32px;
+
+    /* Secciones About y Contact */
+    .text-page {
+      max-width: 580px;
+      padding-top: 10px;
     }
-    .project-card {
-      background: var(--surface);
-      padding: 16px;
-      border-radius: 6px;
+
+    .text-page h2 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
     }
-    .project-title { font-size: 1.15rem; margin: 14px 0 4px; font-weight: 600; }
-    .project-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
-    .project-desc { font-size: 0.92rem; color: #ccc; }
-    .bio-text { max-width: 650px; font-size: 1.05rem; color: #ddd; }
-    .contact-links { display: flex; gap: 24px; flex-wrap: wrap; }
-    .contact-links a {
+
+    .text-page p {
+      font-size: 0.95rem;
+      color: #333;
+      margin-bottom: 18px;
+    }
+
+    .contact-list a {
+      display: block;
       color: var(--text);
       text-decoration: none;
-      border-bottom: 1px solid #555;
-      padding-bottom: 2px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      max-width: 320px;
     }
-    .contact-links a:hover { border-color: var(--text); }
-    footer {
-      padding: 30px 0 50px;
+
+    .contact-list a:hover {
+      border-color: var(--text);
+    }
+
+    /* Visor Lightbox al hacer clic en una foto */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.96);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 30px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 82vh;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--muted);
-      font-size: 0.85rem;
+    }
+
+    /* Responsive para celulares y tablets */
+    @media (max-width: 900px) {
+      .masonry-grid { column-count: 2; }
+      .video-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 28px 20px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 20px 0 10px;
+      }
+      .nav-menu li { margin-bottom: 0; }
+      .sidebar-footer { display: none; }
+      .main-content {
+        margin-left: 0;
+        padding: 24px 20px 60px;
+      }
+      .masonry-grid { column-count: 1; }
     }
   </style>
 </head>
 <body>
 
-  <header>
+  <!-- BARRA LATERAL -->
+  <aside class="sidebar">
     <div>
-      <h1>Gonza Lifrieri</h1>
-      <p class="role">Dirección &middot; Realización Audiovisual</p>
-    </div>
-    <nav>
-      <a href="#reel">Reel</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#bio">Bio</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-  </header>
+      <div class="brand">
+        <h1>Gonza<br>Lifrieri</h1>
+        <p>Filmmaker &amp;<br>Director<br>Buenos Aires</p>
+      </div>
 
-  <section id="reel">
-    <h2>Demo Reel</h2>
-    <div class="video-wrapper">
-      <!-- Reemplaza el src con el enlace embed de tu video en Vimeo o YouTube -->
-      <iframe src="https://youtube.com" title="Demo Reel" allowfullscreen></iframe>
+      <ul class="nav-menu">
+        <li><a href="#stills" class="nav-link active" data-target="stills">Stills &amp; Trabajos</a></li>
+        <li><a href="#video" class="nav-link" data-target="video">Video &amp; Reel</a></li>
+        <li><a href="#about" class="nav-link" data-target="about">Bio</a></li>
+        <li><a href="#contact" class="nav-link" data-target="contact">Contacto</a></li>
+      </ul>
     </div>
-  </section>
 
-  <section id="proyectos">
-    <h2>Proyectos Seleccionados</h2>
-    <div class="projects-grid">
-      
-      <article class="project-card">
-        <div class="video-wrapper">
-          <iframe src="https://youtube.com" title="Proyecto 1" allowfullscreen></iframe>
+    <div class="sidebar-footer">
+      <a href="https://instagram.com" target="_blank">Say 👋 on Instagram</a>
+      <p class="copyright">
+        Ficción. Videoclips. Fotografía.<br><br>
+        Copyright &copy; 2026.<br>
+        Todos los derechos reservados.
+      </p>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+
+    <!-- SECCIÓN 1: MOSAICO DE FOTOGRAMAS / STILLS -->
+    <section id="stills" class="section-block active">
+      <div class="masonry-grid">
+        
+        <!-- Reemplaza los src con tus propias imágenes subidas a una carpeta /img en tu repo -->
+        <div class="masonry-item" onclick="openLightbox(this)">
+          <img src="https://unsplash.com" alt="Cortometraje 1 - Dirección">
+          <div class="item-caption">Cortometraje "Título 1" — Dirección (2026)</div>
         </div>
-        <h3 class="project-title">Título del Cortometraje 1</h3>
-        <p class="project-meta">Dirección y Guion &middot; 2026 &middot; Ficción (8 min)</p>
-        <p class="project-desc">Breve sinopsis de dos líneas sobre de qué trata la historia y el tono visual del proyecto.</p>
-      </article>
 
-      <article class="project-card">
-        <div class="video-wrapper">
-          <iframe src="https://youtube.com" title="Proyecto 2" allowfullscreen></iframe>
+        <div class="masonry-item" onclick="openLightbox(this)">
+          <img src="https://unsplash.com" alt="Videoclip - Dirección de Fotografía">
+          <div class="item-caption">Videoclip "Artista" — Dir. de Fotografía (2026)</div>
         </div>
-        <h3 class="project-title">Título del Videoclip / Proyecto 2</h3>
-        <p class="project-meta">Dirección de Fotografía &middot; 2026 &middot; Videoclip (3 min)</p>
-        <p class="project-desc">Descripción breve de la propuesta estética, cámara utilizada o concepto narrativo.</p>
-      </article>
 
-    </div>
-  </section>
+        <div class="masonry-item" onclick="openLightbox(this)">
+          <img src="https://unsplash.com" alt="Behind the Scenes - Rodaje">
+          <div class="item-caption">Behind The Scenes — Rodaje Nocturno (2025)</div>
+        </div>
 
-  <section id="bio">
-    <h2>Sobre mí</h2>
-    <p class="bio-text">
-      Soy realizador audiovisual enfocado en narrativa de ficción y videoclips. Me interesa explorar atmósferas íntimas y el uso expresivo de la luz y el montaje para contar historias con identidad propia.
-    </p>
-  </section>
+        <div class="masonry-item" onclick="openLightbox(this)">
+          <img src="https://unsplash.com" alt="Documental - Still">
+          <div class="item-caption">Corto Documental — Cámara &amp; Montaje (2025)</div>
+        </div>
 
-  <section id="contacto">
-    <h2>Contacto</h2>
-    <div class="contact-links">
-      <a href="mailto:tuemail@ejemplo.com">tuemail@ejemplo.com</a>
-      <a href="https://instagram.com" target="_blank">Instagram</a>
-      <a href="https://vimeo.com" target="_blank">Vimeo</a>
-    </div>
-  </section>
+        <div class="masonry-item" onclick="openLightbox(this)">
+          <img src="https://unsplash.com" alt="Ensayo Visual">
+          <div class="item-caption">Ensayo Visual 16mm — Estudio de Luz (2026)</div>
+        </div>
 
-  <footer>
-    <p>&copy; 2026 Gonza Lifrieri. Todos los derechos reservados.</p>
-  </footer>
+        <div class="masonry-item" onclick="openLightbox(this)">
+          <img src="https://unsplash.com" alt="Set de Filmación">
+          <div class="item-caption">Rodaje en Estudio — Gaffer &amp; Cámara (2025)</div>
+        </div>
 
-</body>
-</html>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: VIDEOS Y DEMO REEL -->
+    <section id="video" class="section-block">
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-wrapper">
+            <!-- Pega aquí tu link embed de YouTube o Vimeo -->
